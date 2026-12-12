@@ -258,3 +258,16 @@ cyclonedxBom {
     includeBomSerialNumber = true
     includeLicenseText = false
 }
+
+// Track policy file contents and disable stale up-to-date reuse for compliance/SBOM tasks
+// so managed-version bumps, dependency updates, and allowlist edits always re-evaluate.
+tasks.named('checkLicense') {
+    inputs.file(file("$projectDir/config/allowed-licenses.json"))
+    outputs.upToDateWhen { false }
+}
+tasks.named('generateLicenseReport') {
+    outputs.upToDateWhen { false }
+}
+tasks.named('cyclonedxBom') {
+    outputs.upToDateWhen { false }
+}
